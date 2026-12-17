@@ -2,6 +2,13 @@ name: Servo Engine - Windows x64
 
 on:
   workflow_dispatch:
+  push:
+    branches: [development]
+    paths:
+      - "engine/**"
+      - "patches/**"
+      - "scripts/**"
+      - ".github/workflows/engine-windows.yml"
   pull_request:
     branches: [development, main]
     paths:
@@ -43,6 +50,11 @@ jobs:
           ref: ${{ steps.lock.outputs.revision }}
           path: servo
           lfs: true
+
+      - name: Activate MSVC x64 environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
 
       - name: Set up Python
         uses: actions/setup-python@v5
