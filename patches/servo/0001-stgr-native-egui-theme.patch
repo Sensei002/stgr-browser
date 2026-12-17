@@ -1,7 +1,7 @@
 diff --git a/ports/servoshell/desktop/gui.rs b/ports/servoshell/desktop/gui.rs
 --- a/ports/servoshell/desktop/gui.rs
 +++ b/ports/servoshell/desktop/gui.rs
-@@ -257,6 +257,31 @@ impl Gui {
+@@ -256,7 +256,32 @@ impl Gui {
  
          let font_definitions = configure_fonts();
          context.egui_ctx.set_fonts(font_definitions);
@@ -33,19 +33,25 @@ diff --git a/ports/servoshell/desktop/gui.rs b/ports/servoshell/desktop/gui.rs
  
          context
              .egui_winit
+             .init_accesskit(event_loop, winit_window, event_loop_proxy);
 diff --git a/ports/servoshell/desktop/headed_window.rs b/ports/servoshell/desktop/headed_window.rs
 --- a/ports/servoshell/desktop/headed_window.rs
 +++ b/ports/servoshell/desktop/headed_window.rs
-@@ -64,1 +64,1 @@
+@@ -64,3 +64,3 @@
 -pub(crate) const INITIAL_WINDOW_TITLE: &str = "Servo";
 +pub(crate) const INITIAL_WINDOW_TITLE: &str = "STGR Browser";
+ 
+ pub(crate) const TOOLTIP_DELAY: Duration = Duration::from_millis(500);
 diff --git a/ports/servoshell/Cargo.toml b/ports/servoshell/Cargo.toml
 --- a/ports/servoshell/Cargo.toml
 +++ b/ports/servoshell/Cargo.toml
-@@ -30,4 +30,4 @@
+@@ -29,7 +29,7 @@
+ [package.metadata.winresource]
 -FileDescription = "ServoShell"
 +FileDescription = "STGR Browser"
  LegalCopyright = "© The Servo Project Developers"
  OriginalFilename = "servoshell.exe"
 -ProductName = "ServoShell"
 +ProductName = "STGR Browser"
+ 
+ [features]
