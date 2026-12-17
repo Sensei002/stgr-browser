@@ -2,7 +2,7 @@ diff --git a/ports/servoshell/desktop/gui.rs b/ports/servoshell/desktop/gui.rs
 index 3e56d61..3e56d61 100644
 --- a/ports/servoshell/desktop/gui.rs
 +++ b/ports/servoshell/desktop/gui.rs
-@@ -257,6 +257,34 @@ impl Gui {
+@@ -257,6 +257,31 @@ impl Gui {
  
          let font_definitions = configure_fonts();
          context.egui_ctx.set_fonts(font_definitions);
