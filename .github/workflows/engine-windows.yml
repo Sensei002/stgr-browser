@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   build-servo:
-    name: Build pinned Servo baseline
+    name: Build STGR-patched Servo baseline
     runs-on: windows-2022
     timeout-minutes: 360
     steps:
@@ -51,34 +51,33 @@ jobs:
           path: servo
           lfs: true
 
-      - name: Activate MSVC x64 environment
-        uses: ilammy/msvc-dev-cmd@v1
-        with:
-          arch: x64
+      - name: Apply STGR native-shell patches
+        shell: pwsh
+        run: .\scripts\apply-patches.ps1 -EnginePath servo
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
+      - name: Set up Python and uv (Servo-pinned)
+        uses: ./servo/.github/actions/setup-python
 
-      - name: Set up Rust
-        uses: dtolnay/rust-toolchain@stable
+      - name: Set up LLVM and Clang (Servo-pinned)
+        uses: ./servo/.github/actions/setup-llvm
+
+      - name: Set up Servo Rust toolchain
+        uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: stable
+          toolchain: "1.99.1"
           target: x86_64-pc-windows-msvc
+          components: clippy, llvm-tools, rustc-dev, rustfmt, rust-src
 
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v6
-        with:
-          enable-cache: true
-
-      - name: Verify MSVC environment
+      - name: Verify MSVC and Rust environment
         shell: pwsh
         run: |
           where.exe cl
           rustc -Vv
           cargo -V
           uv --version
+          if (-not $env:LIBCLANG_PATH -or -not (Test-Path $env:LIBCLANG_PATH)) {
+            throw "LIBCLANG_PATH is missing; LLVM setup did not complete."
+          }
 
       - name: Enable short filename generation for SpiderMonkey
         shell: pwsh
@@ -91,17 +90,22 @@ jobs:
         with:
           workspaces: |
             servo -> target
-          shared-key: servo-windows-x64-msvc
+          shared-key: servo-windows-x64-msvc-1.99.1
 
-      - name: Bootstrap Servo
+      - name: Fetch Servo build dependencies
         shell: pwsh
         working-directory: servo
-        run: .\mach bootstrap
+        run: .\mach fetch
+
+      - name: Bootstrap GStreamer
+        shell: pwsh
+        working-directory: servo
+        run: .\mach bootstrap-gstreamer
 
       - name: Build Servo release shell
         shell: pwsh
         working-directory: servo
-        run: .\mach build --release
+        run: .\mach build --locked --profile release
 
       - name: Stage Servo executable
         shell: pwsh
@@ -121,7 +125,7 @@ jobs:
       - name: Upload engine baseline artifact
         uses: actions/upload-artifact@v4
         with:
-          name: servo-engine-windows-x64-${{ github.sha }}
+          name: stgr-servo-windows-x64-${{ github.sha }}
           path: dist/STGR-Servo-Engine-Baseline.exe
           if-no-files-found: error
           retention-days: 7
