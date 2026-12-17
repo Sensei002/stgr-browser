@@ -1,31 +1,12 @@
 # STGR Browser
 
-A Windows-first native Rust browser built around a customized Servo engine.
+A Windows-first native Rust browser built around the Servo web engine.
 
-## Project direction
+- Native Rust desktop interface.
+- Servo rendering engine.
+- Initial target: Windows x64.
+- Visual identity: dark crimson, near-black, and dark gold.
 
-- **Application UI:** native Rust desktop UI (egui/winit foundation from Servo's shell).
-- **Web engine:** Servo, maintained as an upstream-tracked fork/customization.
-- **Initial target:** Windows x64.
-- **CI/CD:** GitHub Actions.
-- **Release distribution:** portable Windows package first; installer later.
+Active work is on the `development` branch. The initial repository and engine-integration notes are available in the [development documentation](https://github.com/Sensei002/stgr-browser/tree/development/docs).
 
-## Brand palette
-
-- Dark crimson: `#7A2028`
-- Near-black: `#101012`
-- Dark gold: `#A78332`
-- Warm light text: `#E8E1D6`
-
-The palette is defined centrally in `branding/theme.json`.
-
-## Branches
-
-- `main`: stable releases.
-- `development`: active integration and feature work.
-
-## Status
-
-The repository is in its foundation stage. The first milestone is a reproducible Windows build of the pinned Servo baseline. Browser-specific UI and features will be added only after the engine build is verified.
-
-See [the roadmap](docs/roadmap.md) and [architecture](docs/architecture.md).
+The current milestone is a reproducible, commit-pinned Windows build of Servo. This repository is not yet a GitHub fork of Servo; establishing the STGR-owned engine fork is tracked as an explicit foundation task.
