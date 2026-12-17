@@ -25,7 +25,7 @@ if ($patches.Count -eq 0) {
 
 foreach ($patch in $patches) {
     Write-Host "Checking $($patch.Name)..."
-    git -C $engineDir apply --check $patch.FullName
+    git -C $engineDir apply --check --verbose $patch.FullName
     if ($LASTEXITCODE -ne 0) {
         throw "Patch check failed for '$($patch.Name)'. The engine source may have drifted or the patch may already be applied."
     }
@@ -33,7 +33,7 @@ foreach ($patch in $patches) {
 
 foreach ($patch in $patches) {
     Write-Host "Applying $($patch.Name)..."
-    git -C $engineDir apply $patch.FullName
+    git -C $engineDir apply --verbose $patch.FullName
     if ($LASTEXITCODE -ne 0) {
         throw "Could not apply '$($patch.Name)'."
     }
