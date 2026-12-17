@@ -5,8 +5,11 @@
 - [x] Initialize repository and branch policy.
 - [x] Define STGR dark crimson / black / dark gold brand tokens.
 - [x] Pin an exact Servo upstream revision.
-- [ ] Establish the STGR-owned Servo fork.
-- [ ] Run and verify the first Windows x64 engine build in GitHub Actions.
+- [x] Add a checked patch series for STGR native egui colors, initial window title, and Windows product metadata.
+- [x] Add a patch-application script and wire it into the Windows engine job.
+- [x] Pass repository metadata and branding validation in GitHub Actions.
+- [ ] Establish the STGR-owned Servo fork (requires GitHub repository-fork creation; not exposed by the connected GitHub actions).
+- [ ] Complete and verify the patched Windows x64 Servo build in GitHub Actions.
 
 ## M1 — Native browser shell
 
