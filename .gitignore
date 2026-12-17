@@ -1,0 +1,11 @@
+# Local Servo worktree and generated build output
+.cache/
+target/
+dist/
+*.log
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
