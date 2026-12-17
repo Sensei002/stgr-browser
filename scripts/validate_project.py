@@ -49,8 +49,14 @@ def main() -> None:
             fail(f"Theme color {token!r} must be a six-digit hex color.")
 
     patch_text = (ROOT / "patches/servo/0001-stgr-native-egui-theme.patch").read_text(encoding="utf-8")
-    if "@@ -257,6 +257,31 @@" not in patch_text or "egui::Visuals::dark()" not in patch_text:
-        fail("STGR Servo theme patch is missing its expected egui style hunk.")
+    expected_patch_markers = [
+        "@@ -257,6 +257,31 @@",
+        'INITIAL_WINDOW_TITLE: &str = "STGR Browser"',
+        'ProductName = "STGR Browser"',
+        "egui::Visuals::dark()",
+    ]
+    if any(marker not in patch_text for marker in expected_patch_markers):
+        fail("STGR Servo patch is missing a required native-shell branding change.")
 
     lock = json.loads((ROOT / "engine/servo.lock").read_text(encoding="utf-8"))
     if lock.get("repository") != "https://github.com/servo/servo.git":
