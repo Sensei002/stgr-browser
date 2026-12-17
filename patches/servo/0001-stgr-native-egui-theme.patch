@@ -33,3 +33,19 @@ diff --git a/ports/servoshell/desktop/gui.rs b/ports/servoshell/desktop/gui.rs
  
          context
              .egui_winit
+diff --git a/ports/servoshell/desktop/headed_window.rs b/ports/servoshell/desktop/headed_window.rs
+--- a/ports/servoshell/desktop/headed_window.rs
++++ b/ports/servoshell/desktop/headed_window.rs
+@@ -64,1 +64,1 @@
+-pub(crate) const INITIAL_WINDOW_TITLE: &str = "Servo";
++pub(crate) const INITIAL_WINDOW_TITLE: &str = "STGR Browser";
+diff --git a/ports/servoshell/Cargo.toml b/ports/servoshell/Cargo.toml
+--- a/ports/servoshell/Cargo.toml
++++ b/ports/servoshell/Cargo.toml
+@@ -30,4 +30,4 @@
+-FileDescription = "ServoShell"
++FileDescription = "STGR Browser"
+ LegalCopyright = "© The Servo Project Developers"
+ OriginalFilename = "servoshell.exe"
+-ProductName = "ServoShell"
++ProductName = "STGR Browser"
