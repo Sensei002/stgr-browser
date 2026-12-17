@@ -84,4 +84,18 @@ Replace-Exact -RelativePath "ports/servoshell/desktop/headed_window.rs" -Before 
 Replace-Exact -RelativePath "ports/servoshell/Cargo.toml" -Before 'FileDescription = "ServoShell"' -After 'FileDescription = "STGR Browser"'
 Replace-Exact -RelativePath "ports/servoshell/Cargo.toml" -Before 'ProductName = "ServoShell"' -After 'ProductName = "STGR Browser"'
 
+# Replace Servo's built-in new-tab files with STGR-owned, local-only assets.
+$resourceProtocolDir = Join-Path $engineDir "resources/resource_protocol"
+if (-not (Test-Path $resourceProtocolDir)) {
+    throw "Servo resource protocol directory was not found: '$resourceProtocolDir'."
+}
+foreach ($asset in @("newtab.html", "newtab.css")) {
+    $sourceAsset = Join-Path $repoRoot "branding/$asset"
+    if (-not (Test-Path $sourceAsset)) {
+        throw "STGR new-tab asset is missing: '$sourceAsset'."
+    }
+    Copy-Item -Path $sourceAsset -Destination (Join-Path $resourceProtocolDir $asset) -Force
+    Write-Host "Installed STGR new-tab asset: $asset"
+}
+
 Write-Host "All STGR Servo branding edits are present."
