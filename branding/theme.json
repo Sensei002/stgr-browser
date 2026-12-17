@@ -1,0 +1,31 @@
+{
+  "name": "STGR",
+  "mode": "dark",
+  "colors": {
+    "background": "#101012",
+    "surface": "#191719",
+    "surfaceElevated": "#211D1E",
+    "crimson": "#7A2028",
+    "crimsonHover": "#922B35",
+    "crimsonPressed": "#5F171E",
+    "gold": "#A78332",
+    "goldMuted": "#806323",
+    "text": "#E8E1D6",
+    "textMuted": "#A9A19A",
+    "border": "#393033",
+    "focus": "#D3AE5B",
+    "danger": "#C84B4B",
+    "success": "#658B67"
+  },
+  "roles": {
+    "window": "background",
+    "toolbar": "surface",
+    "tabActive": "surfaceElevated",
+    "primaryAction": "crimson",
+    "primaryActionHover": "crimsonHover",
+    "accent": "gold",
+    "focusRing": "focus",
+    "bodyText": "text",
+    "mutedText": "textMuted"
+  }
+}
