@@ -1,0 +1,101 @@
+name: Servo Engine - Windows x64
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - "engine/**"
+      - "patches/**"
+      - "scripts/**"
+      - ".github/workflows/engine-windows.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: servo-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-servo:
+    name: Build pinned Servo baseline
+    runs-on: windows-2022
+    timeout-minutes: 360
+    steps:
+      - name: Checkout STGR Browser
+        uses: actions/checkout@v4
+
+      - name: Read pinned Servo revision
+        shell: pwsh
+        run: |
+          $lock = Get-Content "engine/servo.lock" -Raw | ConvertFrom-Json
+          if ($lock.commit -notmatch '^[0-9a-f]{40}$') {
+            throw "engine/servo.lock must contain a full 40-character commit SHA."
+          }
+          "SERVO_REVISION=$($lock.commit)" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Check out exact Servo revision
+        uses: actions/checkout@v4
+        with:
+          repository: servo/servo
+          ref: ${{ env.SERVO_REVISION }}
+          path: servo
+          lfs: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: stable
+          target: x86_64-pc-windows-msvc
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+
+      - name: Verify MSVC environment
+        shell: pwsh
+        run: |
+          where.exe cl
+          rustc -Vv
+          cargo -V
+          uv --version
+
+      - name: Enable short filename generation for SpiderMonkey
+        shell: pwsh
+        run: |
+          fsutil behavior set disable8dot3 0
+          fsutil 8dot3name query C:
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            servo -> target
+          shared-key: servo-windows-x64-msvc
+
+      - name: Bootstrap Servo
+        shell: pwsh
+        working-directory: servo
+        run: .\mach bootstrap
+
+      - name: Build Servo release shell
+        shell: pwsh
+        working-directory: servo
+        run: .\mach build --release
+
+      - name: Upload engine baseline artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: servo-engine-windows-x64-${{ github.sha }}
+          path: |
+            servo/target/release/servo.exe
+            servo/target/release/servoshell.exe
+          if-no-files-found: warn
+          retention-days: 7
