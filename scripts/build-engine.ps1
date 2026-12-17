@@ -32,9 +32,14 @@ if ($LASTEXITCODE -ne 0) { throw "Could not check out pinned Servo revision." }
 Push-Location $engineDir
 try {
     if (-not $SkipBootstrap) {
-        .\mach bootstrap
-        if ($LASTEXITCODE -ne 0) { throw "Servo bootstrap failed." }
+        .\mach fetch
+        if ($LASTEXITCODE -ne 0) { throw "Servo dependency fetch failed." }
+        .\mach bootstrap-gstreamer
+        if ($LASTEXITCODE -ne 0) { throw "Servo GStreamer bootstrap failed." }
     }
+    & (Join-Path $repoRoot "scripts/apply-patches.ps1") -EnginePath $engineDir
+    if ($LASTEXITCODE -ne 0) { throw "Applying STGR Servo patches failed." }
+
     if (-not $SkipBuild) {
         .\mach build --release
         if ($LASTEXITCODE -ne 0) { throw "Servo release build failed." }
