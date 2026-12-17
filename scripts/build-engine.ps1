@@ -41,7 +41,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Applying STGR Servo patches failed." }
 
     if (-not $SkipBuild) {
-        .\mach build --release
+        .\mach build --locked --profile release
         if ($LASTEXITCODE -ne 0) { throw "Servo release build failed." }
     }
 }
