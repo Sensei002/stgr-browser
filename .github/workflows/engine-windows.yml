@@ -91,10 +91,25 @@ jobs:
         working-directory: servo
         run: .\mach build --release
 
+      - name: Stage Servo executable
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "servo/target/release/servoshell.exe",
+            "servo/target/release/servo.exe"
+          )
+          $binary = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $binary) {
+            Get-ChildItem "servo/target/release" -Filter "*.exe" -ErrorAction SilentlyContinue
+            throw "Could not locate the Servo desktop-shell executable."
+          }
+          New-Item -ItemType Directory -Force -Path "dist" | Out-Null
+          Copy-Item $binary "dist/STGR-Servo-Engine-Baseline.exe"
+
       - name: Upload engine baseline artifact
         uses: actions/upload-artifact@v4
         with:
           name: servo-engine-windows-x64-${{ github.sha }}
-          path: servo/target/release/*.exe
+          path: dist/STGR-Servo-Engine-Baseline.exe
           if-no-files-found: error
           retention-days: 7
