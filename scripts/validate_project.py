@@ -50,7 +50,7 @@ def main() -> None:
 
     patch_text = (ROOT / "patches/servo/0001-stgr-native-egui-theme.patch").read_text(encoding="utf-8")
     expected_patch_markers = [
-        "@@ -257,6 +257,31 @@",
+        "@@ -256,7 +256,32 @@",
         'INITIAL_WINDOW_TITLE: &str = "STGR Browser"',
         'ProductName = "STGR Browser"',
         "egui::Visuals::dark()",
