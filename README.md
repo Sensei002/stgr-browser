@@ -5,7 +5,7 @@ A Windows-first native Rust browser built around a customized Servo engine.
 ## Project direction
 
 - **Application UI:** native Rust desktop UI (egui/winit foundation from Servo's shell).
-- **Web engine:** Servo, maintained as an upstream-tracked fork/customization.
+- **Web engine:** Servo, pinned to a reviewed upstream commit for the initial baseline; an STGR-owned Servo fork is a required next engine-integration step.
 - **Initial target:** Windows x64.
 - **CI/CD:** GitHub Actions.
 - **Release distribution:** portable Windows package first; installer later.
