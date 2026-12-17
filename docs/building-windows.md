@@ -15,8 +15,8 @@ Servo's requirements can change. Consult the [official Servo Windows build guide
 ## Local build
 
 1. Install the Visual Studio components above.
-2. Install Rust using the x86_64 MSVC host/toolchain.
-3. Install `uv` and Git.
+2. Install the Servo revision's exact Rust toolchain from `rust-toolchain.toml` using rustup, with the x86_64 MSVC target.
+3. Install Python 3.11, `uv`, LLVM/Clang 20.1, and Git.
 4. Clone STGR Browser.
 5. Read the pinned commit from `engine/servo.lock`.
 6. Check out that exact Servo revision and initialize any required large-file dependencies.
