@@ -26,6 +26,6 @@ The palette is defined centrally in `branding/theme.json`.
 
 ## Status
 
-The repository is in its foundation stage. The first milestone is a reproducible Windows build of the pinned Servo baseline. Browser-specific UI and features will be added only after the engine build is verified.
+The repository is in its foundation stage. The first STGR native-shell branding patch is in place (dark crimson/black/gold egui visuals, initial window title, and Windows product metadata). The Windows CI checks repository metadata; the patched Servo build is being validated separately. The STGR-owned Servo fork is still a required integration step.
 
 See [the roadmap](docs/roadmap.md) and [architecture](docs/architecture.md).
