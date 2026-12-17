@@ -8,6 +8,10 @@ The tested source revision is recorded in [servo.lock](servo.lock). Do not build
 
 The current repository was supplied as an empty standalone GitHub repository, not as a GitHub fork of `servo/servo`. To keep the first engine build reproducible without pretending this repository already contains Servo's full source history, CI checks out the exact upstream commit from the lock file.
 
+## Current STGR patch series
+
+The first branded-shell changes are maintained as patch files under `patches/servo/` in the STGR Browser repository. The build workflow applies them to the pinned Servo checkout before compiling. They currently set the native egui visual palette, the initial window title, and Windows product metadata. The first full compile is still being validated.
+
 ## Fork migration requirement
 
 The selected long-term architecture is a maintained Servo fork. Before substantial engine customization:
