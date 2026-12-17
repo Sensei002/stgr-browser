@@ -1,0 +1,7 @@
+{
+  "repository": "https://github.com/servo/servo.git",
+  "ref": "main",
+  "commit": "983f122f8ef652247638bf6ce5d7c5a8ab6349d6",
+  "integration": "pinned-upstream-baseline",
+  "notes": "Temporary reproducible engine baseline. The STGR customization fork/patch series must be layered on this exact revision before browser feature work."
+}
