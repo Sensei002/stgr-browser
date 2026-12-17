@@ -1,0 +1,37 @@
+name: Servo upstream check
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 8 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    name: Check pinned revision against upstream
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Read pinned revision
+        id: lock
+        shell: bash
+        run: |
+          revision="$(python -c 'import json; print(json.load(open("engine/servo.lock"))["commit"])')"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
+
+      - name: Compare with Servo main
+        env:
+          PINNED_REVISION: ${{ steps.lock.outputs.revision }}
+        run: |
+          latest="$(git ls-remote https://github.com/servo/servo.git refs/heads/main | cut -f1)"
+          echo "Pinned Servo: $PINNED_REVISION"
+          echo "Latest Servo: $latest"
+          if [ "$PINNED_REVISION" = "$latest" ]; then
+            echo "The pinned engine revision is current."
+          else
+            echo "::notice title=Servo upstream update available::Review $latest and prepare a deliberate engine synchronization PR."
+          fi
